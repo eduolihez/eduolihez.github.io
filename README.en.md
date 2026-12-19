@@ -16,12 +16,16 @@ as the interactive companion to my main wiki and portfolio,
 
 ## Design and stack
 
-The project uses a glassmorphism look, with frosted backgrounds and gradients.
-Underneath:
+The site works as a workbench: paste whatever you have (IPs, URLs, hashes, email
+headers, Base64, a CVE or a YARA rule), it detects what it is and opens the
+right tool with the text already loaded. There is a fixed sidebar, Ctrl+K
+search and a light or dark theme that follows the system by default. The design
+system is in [DESIGN.md](DESIGN.md).
 
 * **Astro** to generate the static pages and reusable components.
-* **Tailwind CSS 4** for the responsive layout and the background effects.
-* **TypeScript / JavaScript** for local data processing, with no backend.
+* **Tailwind CSS 4** for the responsive layout and the colour tokens.
+* **TypeScript** for local processing, with no backend. The detector has Vitest
+  tests (`npm test`).
 
 ## Tools
 
@@ -88,26 +92,25 @@ disagreeing.
 
 ```text
 ├── src/
-│   ├── components/       # Componentes globales (Header, Footer)
-│   ├── layouts/          # Layout base del sitio con efectos de fondo y tipografías
-│   ├── pages/            # Enrutamiento de páginas (Astro)
-│   │   ├── index.astro   # Página de inicio del portal (Dashboard)
-│   │   └── tools/        # Herramientas individuales (Astro)
-│   │       ├── defanger.astro       # IOC Defanger & Extractor
-│   │       ├── email-analyzer.astro # Email Header Analyzer
-│   │       ├── playbooks.astro      # Playbooks Interactivos
-│   │       ├── decoder.astro        # Payload Decoder & Deobfuscator
-│   │       ├── osint-hub.astro      # OSINT Hub & Enlaces Externos
-│   │       ├── yara-generator.astro # Generador de Reglas YARA
-│   │       └── kev-watch.astro      # KEV Watch (vigilancia CISA KEV)
+│   ├── components/       # Sidebar, Ctrl+K palette, mobile header and footer
+│   ├── layouts/          # Base layout: SEO, JSON-LD, light/dark theme and app shell
+│   ├── lib/
+│   │   ├── detect.ts     # Detects what you paste (tests in detect.test.ts)
+│   │   └── handoff.ts    # Passes text between tools (sessionStorage)
+│   ├── pages/
+│   │   ├── index.astro   # Home: paste box, tools and KEV Watch
+│   │   └── tools/        # defanger, email-analyzer, decoder, osint-hub,
+│   │                     # yara-generator and playbooks
 │   ├── data/
-│   │   └── kev.json      # Copia del latest.json que publica kev-digest
+│   │   ├── tools.ts      # Single tool catalogue
+│   │   └── kev.json      # Copy of the latest.json that kev-digest publishes
 │   └── styles/
-│       └── global.css    # Hoja de estilos global e importación de Tailwind CSS
-├── public/               # Recursos estáticos públicos (imágenes, favicon, .nojekyll)
-├── .github/              # Configuraciones de GitHub (workflows: deploy.yml, kev-watch.yml)
-├── astro.config.mjs      # Configuración de Astro e integraciones
-└── package.json          # Archivo de dependencias y scripts de Node.js
+│       └── global.css    # Light/dark colour tokens and Tailwind CSS
+├── public/               # Static assets (favicon, .nojekyll)
+├── .github/              # Workflows: deploy.yml and kev-watch.yml
+├── DESIGN.md             # Design system
+├── astro.config.mjs      # Astro and the redirect /tools/kev-watch → /#kev-watch
+└── package.json
 ```
 
 ## Local development

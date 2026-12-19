@@ -17,12 +17,16 @@ como complemento interactivo de mi wiki y portfolio principal,
 
 ## Diseño y stack
 
-El proyecto usa una estética glassmorphism, con fondos esmerilados y gradientes.
-Por debajo:
+La web funciona como un banco de trabajo: pegas lo que tengas (IPs, URLs, hashes,
+cabeceras de correo, Base64, un CVE o una regla YARA), detecta qué es y abre la
+herramienta adecuada con el texto ya cargado. Hay barra lateral fija, búsqueda
+con Ctrl+K y tema claro u oscuro, que sigue al sistema por defecto. El sistema
+de diseño está en [DESIGN.md](DESIGN.md).
 
 * **Astro** para generar páginas estáticas y componentes reutilizables.
-* **Tailwind CSS 4** para el diseño responsivo y los efectos de fondo.
-* **TypeScript / JavaScript** para el procesamiento de datos en local, sin backend.
+* **Tailwind CSS 4** para el diseño responsivo y los tokens de color.
+* **TypeScript** para el procesamiento en local, sin backend. El detector tiene
+  tests con Vitest (`npm test`).
 
 ## Herramientas
 
@@ -90,26 +94,25 @@ discrepando.
 
 ```text
 ├── src/
-│   ├── components/       # Componentes globales (Header, Footer)
-│   ├── layouts/          # Layout base del sitio con efectos de fondo y tipografías
-│   ├── pages/            # Enrutamiento de páginas (Astro)
-│   │   ├── index.astro   # Página de inicio del portal (Dashboard)
-│   │   └── tools/        # Herramientas individuales (Astro)
-│   │       ├── defanger.astro       # IOC Defanger & Extractor
-│   │       ├── email-analyzer.astro # Email Header Analyzer
-│   │       ├── playbooks.astro      # Playbooks Interactivos
-│   │       ├── decoder.astro        # Payload Decoder & Deobfuscator
-│   │       ├── osint-hub.astro      # OSINT Hub & Enlaces Externos
-│   │       ├── yara-generator.astro # Generador de Reglas YARA
-│   │       └── kev-watch.astro      # KEV Watch (vigilancia CISA KEV)
+│   ├── components/       # Sidebar, paleta Ctrl+K, cabecera móvil y pie
+│   ├── layouts/          # Layout base: SEO, JSON-LD, tema claro/oscuro y marco de la app
+│   ├── lib/
+│   │   ├── detect.ts     # Detector de lo que pegas (con tests en detect.test.ts)
+│   │   └── handoff.ts    # Traspaso de texto entre herramientas (sessionStorage)
+│   ├── pages/
+│   │   ├── index.astro   # Portada: caja de pegado, herramientas y KEV Watch
+│   │   └── tools/        # defanger, email-analyzer, decoder, osint-hub,
+│   │                     # yara-generator y playbooks
 │   ├── data/
+│   │   ├── tools.ts      # Catálogo único de herramientas
 │   │   └── kev.json      # Copia del latest.json que publica kev-digest
 │   └── styles/
-│       └── global.css    # Hoja de estilos global e importación de Tailwind CSS
-├── public/               # Recursos estáticos públicos (imágenes, favicon, .nojekyll)
-├── .github/              # Configuraciones de GitHub (workflows: deploy.yml, kev-watch.yml)
-├── astro.config.mjs      # Configuración de Astro e integraciones
-└── package.json          # Archivo de dependencias y scripts de Node.js
+│       └── global.css    # Tokens de color claro/oscuro y Tailwind CSS
+├── public/               # Recursos estáticos (favicon, .nojekyll)
+├── .github/              # Workflows: deploy.yml y kev-watch.yml
+├── DESIGN.md             # Sistema de diseño
+├── astro.config.mjs      # Astro y la redirección /tools/kev-watch → /#kev-watch
+└── package.json
 ```
 
 ## Desarrollo local
