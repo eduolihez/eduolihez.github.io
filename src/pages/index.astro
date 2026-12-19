@@ -227,7 +227,11 @@ const flow = ['Extraer IOCs', 'Defang', 'OSINT Hub', 'Informe'];
     }
     const first = found[0];
     openBtn.href = first.href;
-    openBtn.textContent = `Abrir en ${first.label} →`;
+    const names: Record<string, string> = {
+      defanger: 'IOC Defanger', 'email-analyzer': 'Cabeceras de correo', decoder: 'Payload Decoder',
+      'yara-generator': 'Generador YARA', 'kev-watch': 'KEV Watch',
+    };
+    openBtn.textContent = `Abrir en ${names[first.toolId] ?? first.label} →`;
     openBtn.hidden = false;
   };
 
