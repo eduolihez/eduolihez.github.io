@@ -11,7 +11,7 @@ import Footer from '../../components/Footer.astro';
 
     <!-- Breadcrumb & Header -->
     <div class="mb-10 pb-8 border-b border-rule-faint">
-      <a href="/#herramientas" class="inline-flex items-center gap-1.5 font-mono text-xs text-muted hover:text-stamp transition-colors duration-150 mb-5 group">
+      <a href="/#herramientas" class="inline-flex items-center gap-1.5 font-mono text-xs text-muted hover:text-accent transition-colors duration-150 mb-5 group">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform duration-200">
           <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
         </svg>
@@ -31,7 +31,7 @@ import Footer from '../../components/Footer.astro';
       <!-- State 1: Playbook Selector -->
       <div id="selectorState" class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <!-- Playbook Phishing -->
-        <div class="playbook-card border border-rule-faint hover:border-ink transition-colors duration-200 p-6 flex flex-col justify-between group cursor-pointer" data-playbook="phishing">
+        <div class="playbook-card border border-rule-faint hover:border-accent transition-colors duration-200 p-6 flex flex-col justify-between group cursor-pointer" data-playbook="phishing">
           <div>
             <div class="w-12 h-12 border border-ink flex items-center justify-center mb-4">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-6 h-6 text-ink">
@@ -50,7 +50,7 @@ import Footer from '../../components/Footer.astro';
         </div>
 
         <!-- Playbook Malware -->
-        <div class="playbook-card border border-rule-faint hover:border-ink transition-colors duration-200 p-6 flex flex-col justify-between group cursor-pointer" data-playbook="malware">
+        <div class="playbook-card border border-rule-faint hover:border-accent transition-colors duration-200 p-6 flex flex-col justify-between group cursor-pointer" data-playbook="malware">
           <div>
             <div class="w-12 h-12 border border-ink flex items-center justify-center mb-4">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-6 h-6 text-ink">
@@ -69,7 +69,7 @@ import Footer from '../../components/Footer.astro';
         </div>
 
         <!-- Playbook Fuerza Bruta -->
-        <div class="playbook-card border border-rule-faint hover:border-ink transition-colors duration-200 p-6 flex flex-col justify-between group cursor-pointer" data-playbook="bruteforce">
+        <div class="playbook-card border border-rule-faint hover:border-accent transition-colors duration-200 p-6 flex flex-col justify-between group cursor-pointer" data-playbook="bruteforce">
           <div>
             <div class="w-12 h-12 border border-ink flex items-center justify-center mb-4">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-6 h-6 text-ink">
@@ -108,7 +108,7 @@ import Footer from '../../components/Footer.astro';
           </div>
           <button
             id="btnCancelWizard"
-            class="text-[11px] text-muted hover:text-stamp transition-colors duration-150 font-mono"
+            class="text-[11px] text-muted hover:text-accent transition-colors duration-150 font-mono"
           >
             CANCELAR
           </button>
@@ -148,7 +148,7 @@ import Footer from '../../components/Footer.astro';
         <div class="flex items-center justify-between pt-2">
           <button
             id="btnWizardBack"
-            class="px-4 py-2.5 border border-rule-faint hover:border-ink text-muted hover:text-ink font-semibold text-xs transition-colors duration-150 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+            class="px-4 py-2.5 border border-rule-faint hover:border-accent text-muted hover:text-ink font-semibold text-xs transition-colors duration-150 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
             disabled
           >
             Atrás
@@ -172,7 +172,7 @@ import Footer from '../../components/Footer.astro';
           <div class="flex gap-3">
             <button
               id="btnDownloadReport"
-              class="px-4 py-2.5 border border-rule-faint hover:border-ink text-ink-soft hover:text-ink font-semibold text-xs transition-colors duration-150 cursor-pointer flex items-center gap-1.5"
+              class="px-4 py-2.5 border border-rule-faint hover:border-accent text-ink-soft hover:text-ink font-semibold text-xs transition-colors duration-150 cursor-pointer flex items-center gap-1.5"
             >
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
@@ -181,7 +181,7 @@ import Footer from '../../components/Footer.astro';
             </button>
             <button
               id="btnReset"
-              class="px-5 py-2.5 bg-ink text-paper hover:bg-ink-soft font-semibold text-xs transition-colors duration-150 cursor-pointer flex items-center gap-1.5"
+              class="px-5 py-2.5 bg-accent text-accent-ink hover:bg-accent-hover font-semibold text-xs transition-colors duration-150 cursor-pointer flex items-center gap-1.5"
             >
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
@@ -824,7 +824,7 @@ import Footer from '../../components/Footer.astro';
           type="text"
           id="${v.name}"
           value="${v.defaultValue}"
-          class="bg-paper border border-rule-faint focus:border-ink px-3 py-2 text-xs font-mono text-ink focus:outline-none"
+          class="bg-paper border border-rule-faint focus:border-accent px-3 py-2 text-xs font-mono text-ink focus:outline-none"
           placeholder="${v.placeholder}"
         />
       `;
@@ -837,7 +837,7 @@ import Footer from '../../components/Footer.astro';
     optionsContainer.innerHTML = '';
     q.options.forEach((opt) => {
       const btn = document.createElement('button');
-      btn.className = 'px-4 py-3 border border-rule-faint hover:border-ink text-ink-soft hover:text-ink font-semibold text-sm text-left transition-colors duration-150 cursor-pointer flex items-center justify-between group';
+      btn.className = 'px-4 py-3 border border-rule-faint hover:border-accent text-ink-soft hover:text-ink font-semibold text-sm text-left transition-colors duration-150 cursor-pointer flex items-center justify-between group';
       btn.innerHTML = `
         <span>${opt.text}</span>
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all duration-200">

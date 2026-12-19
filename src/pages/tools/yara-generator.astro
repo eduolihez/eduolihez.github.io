@@ -11,7 +11,7 @@ import Footer from '../../components/Footer.astro';
 
     <!-- Breadcrumb & Header -->
     <div class="mb-10 pb-8 border-b border-rule-faint">
-      <a href="/#herramientas" class="inline-flex items-center gap-1.5 font-mono text-xs text-muted hover:text-stamp transition-colors duration-150 mb-5 group">
+      <a href="/#herramientas" class="inline-flex items-center gap-1.5 font-mono text-xs text-muted hover:text-accent transition-colors duration-150 mb-5 group">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform duration-200">
           <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
         </svg>
@@ -38,7 +38,7 @@ import Footer from '../../components/Footer.astro';
           </span>
           <select
             id="templateSelect"
-            class="bg-paper-dim border border-rule-faint focus:border-ink px-3 py-1.5 text-xs font-mono text-ink focus:outline-none cursor-pointer"
+            class="bg-paper-dim border border-rule-faint focus:border-accent px-3 py-1.5 text-xs font-mono text-ink focus:outline-none cursor-pointer"
           >
             <option value="">Cargar Plantilla...</option>
             <option value="webshell">PHP Web Shell Detection</option>
@@ -62,7 +62,7 @@ import Footer from '../../components/Footer.astro';
                 type="text"
                 id="ruleName"
                 value="detect_threat_pattern"
-                class="bg-paper-dim border border-rule-faint focus:border-ink px-3 py-2 text-xs font-mono text-ink focus:outline-none transition-colors duration-150"
+                class="bg-paper-dim border border-rule-faint focus:border-accent px-3 py-2 text-xs font-mono text-ink focus:outline-none transition-colors duration-150"
                 placeholder="ej: detect_malware_apt"
               />
             </div>
@@ -72,7 +72,7 @@ import Footer from '../../components/Footer.astro';
                 type="text"
                 id="metaAuthor"
                 value="Eduardo Olivares"
-                class="bg-paper-dim border border-rule-faint focus:border-ink px-3 py-2 text-xs text-ink focus:outline-none transition-colors duration-150"
+                class="bg-paper-dim border border-rule-faint focus:border-accent px-3 py-2 text-xs text-ink focus:outline-none transition-colors duration-150"
                 placeholder="Tu nombre o empresa"
               />
             </div>
@@ -85,7 +85,7 @@ import Footer from '../../components/Footer.astro';
                 type="text"
                 id="metaDesc"
                 value="Detecta patrones sospechosos asociados a APT"
-                class="bg-paper-dim border border-rule-faint focus:border-ink px-3 py-2 text-xs text-ink focus:outline-none transition-colors duration-150"
+                class="bg-paper-dim border border-rule-faint focus:border-accent px-3 py-2 text-xs text-ink focus:outline-none transition-colors duration-150"
                 placeholder="Descripción del incidente"
               />
             </div>
@@ -94,7 +94,7 @@ import Footer from '../../components/Footer.astro';
               <input
                 type="text"
                 id="metaRef"
-                class="bg-paper-dim border border-rule-faint focus:border-ink px-3 py-2 text-xs text-ink focus:outline-none transition-colors duration-150"
+                class="bg-paper-dim border border-rule-faint focus:border-accent px-3 py-2 text-xs text-ink focus:outline-none transition-colors duration-150"
                 placeholder="ej: https://threatintel.com"
               />
             </div>
@@ -104,7 +104,7 @@ import Footer from '../../components/Footer.astro';
                 type="text"
                 id="metaVersion"
                 value="1.0"
-                class="bg-paper-dim border border-rule-faint focus:border-ink px-3 py-2 text-xs text-ink focus:outline-none transition-colors duration-150"
+                class="bg-paper-dim border border-rule-faint focus:border-accent px-3 py-2 text-xs text-ink focus:outline-none transition-colors duration-150"
                 placeholder="1.0"
               />
             </div>
@@ -139,7 +139,7 @@ import Footer from '../../components/Footer.astro';
                   <input
                     type="text"
                     value="s1"
-                    class="string-var w-20 bg-paper border border-rule-faint px-2 py-1 text-xs font-mono text-ink focus:outline-none focus:border-ink"
+                    class="string-var w-20 bg-paper border border-rule-faint px-2 py-1 text-xs font-mono text-ink focus:outline-none focus:border-accent"
                     placeholder="s1"
                   />
                   <select
@@ -153,7 +153,7 @@ import Footer from '../../components/Footer.astro';
 
                 <!-- Remove Button (hidden on the only one) -->
                 <button
-                  class="btn-remove-string text-muted hover:text-stamp text-xs transition-colors duration-150 cursor-pointer p-1"
+                  class="btn-remove-string text-muted hover:text-accent text-xs transition-colors duration-150 cursor-pointer p-1"
                 >
                   Eliminar
                 </button>
@@ -164,7 +164,7 @@ import Footer from '../../components/Footer.astro';
                 <input
                   type="text"
                   value="malicious_payload_domain"
-                  class="string-val w-full bg-paper border border-rule-faint px-3 py-1.5 text-xs font-mono text-ink focus:outline-none focus:border-ink"
+                  class="string-val w-full bg-paper border border-rule-faint px-3 py-1.5 text-xs font-mono text-ink focus:outline-none focus:border-accent"
                   placeholder="ej: malicious_domain.com"
                 />
               </div>
@@ -202,7 +202,7 @@ import Footer from '../../components/Footer.astro';
             <label for="conditionStyle" class="text-xs text-muted font-medium">Lógica de Condición</label>
             <select
               id="conditionStyle"
-              class="bg-paper-dim border border-rule-faint focus:border-ink px-3 py-2 text-xs font-mono text-ink focus:outline-none"
+              class="bg-paper-dim border border-rule-faint focus:border-accent px-3 py-2 text-xs font-mono text-ink focus:outline-none"
             >
               <option value="any">Cualquiera de las cadenas declaradas (any of them)</option>
               <option value="all">Todas las cadenas declaradas (all of them)</option>
@@ -217,7 +217,7 @@ import Footer from '../../components/Footer.astro';
               type="text"
               id="conditionCustom"
               value="any of ($s*)"
-              class="bg-paper-dim border border-rule-faint focus:border-ink px-3 py-2 text-xs font-mono text-ink focus:outline-none transition-colors duration-150"
+              class="bg-paper-dim border border-rule-faint focus:border-accent px-3 py-2 text-xs font-mono text-ink focus:outline-none transition-colors duration-150"
               placeholder="ej: $s1 and ($s2 or $s3)"
             />
           </div>
@@ -239,7 +239,7 @@ import Footer from '../../components/Footer.astro';
               <div class="flex gap-2">
                 <button
                   id="btnDownloadYar"
-                  class="px-3 py-1.5 border border-rule-faint hover:border-ink text-ink-soft hover:text-ink text-[11px] font-semibold transition-colors duration-150 flex items-center gap-1.5 cursor-pointer"
+                  class="px-3 py-1.5 border border-rule-faint hover:border-accent text-ink-soft hover:text-ink text-[11px] font-semibold transition-colors duration-150 flex items-center gap-1.5 cursor-pointer"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
@@ -249,7 +249,7 @@ import Footer from '../../components/Footer.astro';
 
                 <button
                   id="btnCopy"
-                  class="px-3 py-1.5 border border-rule-faint hover:border-ink text-ink-soft hover:text-ink text-[11px] font-semibold transition-colors duration-150 flex items-center gap-1.5 cursor-pointer"
+                  class="px-3 py-1.5 border border-rule-faint hover:border-accent text-ink-soft hover:text-ink text-[11px] font-semibold transition-colors duration-150 flex items-center gap-1.5 cursor-pointer"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3.5 h-3.5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H5.25m11.9-3.664A2.251 2.251 0 0 0 15 2.25h-1.5a2.251 2.251 0 0 0-2.15 1.586m5.8 0c.065.21.1.433.1.664v.75h-6V4.5c0-.231.035-.454.1-.664M6.75 7.375c0-.621.504-1.125 1.125-1.125h9.75c.621 0 1.125.504 1.125 1.125v.375m-12 10.5V7.375m12 10.5V11.25M18 10.5h.008v.008H18V10.5Zm-3-3h.008v.008H15V7.5Z" />
@@ -276,7 +276,7 @@ import Footer from '../../components/Footer.astro';
           <textarea
             id="sandboxInput"
             rows="5"
-            class="w-full bg-paper-dim border border-rule-faint focus:border-ink p-3 text-xs font-mono text-ink placeholder-muted-dim focus:outline-none transition-colors duration-150 resize-y"
+            class="w-full bg-paper-dim border border-rule-faint focus:border-accent p-3 text-xs font-mono text-ink placeholder-muted-dim focus:outline-none transition-colors duration-150 resize-y"
             placeholder="Pega aquí el contenido de un archivo o cadena sospechosa para comprobar coincidencias de tu regla en tiempo real..."
           ></textarea>
 

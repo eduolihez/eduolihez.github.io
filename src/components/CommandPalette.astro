@@ -1,0 +1,97 @@
+---
+import { tools, externalProjects } from '../data/tools';
+
+const items = [
+  { label: 'Pegar y detectar', hint: 'Inicio', href: '/' },
+  ...tools.map((t) => ({ label: t.title, hint: t.short, href: t.href })),
+  ...externalProjects.map((p) => ({ label: p.title, hint: 'eduolihez.com', href: p.href, external: true })),
+];
+---
+
+<dialog
+  id="palette"
+  aria-label="Buscar o saltar a una herramienta"
+  class="m-auto mt-[12vh] w-[min(560px,calc(100vw-2rem))] p-0 rounded-[var(--radius)] border border-rule bg-paper text-ink shadow-2xl backdrop:bg-black/50"
+>
+  <div class="border-b border-rule-faint">
+    <input
+      id="paletteInput"
+      type="text"
+      autocomplete="off"
+      spellcheck="false"
+      placeholder="Escribe una herramienta…"
+      aria-label="Filtrar herramientas"
+      class="w-full bg-transparent px-4 py-3.5 text-sm outline-none placeholder-muted-dim"
+    />
+  </div>
+  <ul id="paletteList" role="listbox" class="list-none m-0 p-1.5 max-h-[50vh] overflow-y-auto">
+    {items.map((it) => (
+      <li role="option" data-label={`${it.label} ${it.hint}`.toLowerCase()}>
+        <a
+          href={it.href}
+          target={it.external ? '_blank' : undefined}
+          rel={it.external ? 'noopener noreferrer' : undefined}
+          class="palette-item flex items-baseline gap-3 rounded-md px-3 py-2 text-sm text-ink-soft"
+        >
+          <span class="font-medium text-ink">{it.label}</span>
+          <span class="truncate text-xs text-muted">{it.hint}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="border-t border-rule-faint px-4 py-2 font-mono text-[11px] text-muted">
+    ↑ ↓ para moverte · Enter para abrir · Esc para cerrar
+  </p>
+</dialog>
+
+<style>
+  .palette-item[aria-selected='true'],
+  .palette-item:hover {
+    background: var(--c-accent-tint);
+    color: var(--c-ink);
+  }
+</style>
+
+<script>
+  const dlg = document.getElementById('palette') as HTMLDialogElement | null;
+  const input = document.getElementById('paletteInput') as HTMLInputElement | null;
+  const list = document.getElementById('paletteList');
+  let index = 0;
+
+  const rows = () => Array.from(list?.querySelectorAll<HTMLElement>('li') ?? []);
+  const visible = () => rows().filter((li) => !li.hidden);
+  const mark = () => {
+    visible().forEach((li, i) => li.querySelector('a')?.setAttribute('aria-selected', String(i === index)));
+  };
+  const filter = () => {
+    const q = (input?.value ?? '').trim().toLowerCase();
+    rows().forEach((li) => (li.hidden = !!q && !(li.dataset.label ?? '').includes(q)));
+    index = 0;
+    mark();
+  };
+  const open = () => {
+    if (!dlg || dlg.open) return;
+    dlg.showModal();
+    if (input) input.value = '';
+    filter();
+    input?.focus();
+  };
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      dlg?.open ? dlg.close() : open();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('[data-palette-open]')) open();
+    if (e.target === dlg) dlg?.close();
+  });
+  input?.addEventListener('input', filter);
+  input?.addEventListener('keydown', (e) => {
+    const v = visible();
+    if (e.key === 'ArrowDown') { e.preventDefault(); index = (index + 1) % Math.max(v.length, 1); mark(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); index = (index - 1 + v.length) % Math.max(v.length, 1); mark(); }
+    else if (e.key === 'Enter') { e.preventDefault(); v[index]?.querySelector('a')?.click(); }
+  });
+</script>

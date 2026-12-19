@@ -1,0 +1,142 @@
+---
+import { tools } from '../data/tools';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => {
+  if (href.startsWith('/#')) return false;
+  return path === href.replace(/\/$/, '');
+};
+
+const main = tools.filter((t) => t.group === 'tools');
+const watch = tools.filter((t) => t.group === 'watch');
+
+const linkBase =
+  'flex items-center gap-3 rounded-[var(--radius)] px-2.5 py-1.5 text-sm transition-colors duration-150';
+---
+
+<div
+  id="sideBackdrop"
+  class="fixed inset-0 z-30 bg-black/40 hidden data-[open]:block lg:!hidden"
+  aria-hidden="true"
+></div>
+
+<aside
+  id="sidebar"
+  aria-label="Navegación principal"
+  class="fixed inset-y-0 left-0 z-40 w-64 -translate-x-full data-[open]:translate-x-0 transition-transform duration-200 lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:shrink-0 bg-side border-r border-rule-faint flex flex-col gap-5 px-3.5 py-5 overflow-y-auto"
+>
+  <a href="/" class="flex items-center gap-2.5 px-2.5 font-bold tracking-tight">
+    <span class="w-2.5 h-2.5 rounded-[3px] bg-accent"></span>
+    Blue Team Hub
+  </a>
+
+  <button
+    type="button"
+    data-palette-open
+    class="flex items-center gap-2 w-full text-left border border-rule-faint rounded-[var(--radius)] bg-paper px-3 py-2 text-sm text-muted hover:border-accent transition-colors duration-150 cursor-pointer"
+  >
+    <span>Buscar o saltar</span>
+    <kbd class="ml-auto font-mono text-[11px] border border-rule-faint rounded px-1.5 py-px text-muted">Ctrl K</kbd>
+  </button>
+
+  <nav class="flex flex-col gap-4" aria-label="Herramientas">
+    <div>
+      <h2 class="px-2.5 pb-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-muted">Banco</h2>
+      <a
+        href="/"
+        aria-current={path === '/' ? 'page' : undefined}
+        class={`${linkBase} ${path === '/' ? 'bg-paper text-ink shadow-[inset_0_0_0_1px_var(--c-rule-faint)]' : 'text-ink-soft hover:text-ink'}`}
+      >
+        <span class="font-mono text-[11px] text-muted w-5">00</span>
+        Pegar y detectar
+      </a>
+    </div>
+
+    <div>
+      <h2 class="px-2.5 pb-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-muted">Herramientas</h2>
+      <ul class="list-none m-0 p-0 flex flex-col gap-0.5">
+        {main.map((t, i) => (
+          <li>
+            <a
+              href={t.href}
+              aria-current={isActive(t.href) ? 'page' : undefined}
+              class={`${linkBase} ${isActive(t.href) ? 'bg-paper text-ink shadow-[inset_0_0_0_1px_var(--c-rule-faint)]' : 'text-ink-soft hover:text-ink'}`}
+            >
+              <span class="font-mono text-[11px] text-muted w-5">{String(i + 1).padStart(2, '0')}</span>
+              {t.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="px-2.5 pb-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-muted">Vigilancia</h2>
+      <ul class="list-none m-0 p-0">
+        {watch.map((t, i) => (
+          <li>
+            <a href={t.href} class={`${linkBase} text-ink-soft hover:text-ink`}>
+              <span class="font-mono text-[11px] text-muted w-5">{String(main.length + i + 1).padStart(2, '0')}</span>
+              {t.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+
+  <div class="mt-auto flex flex-col gap-3 px-1">
+    <button
+      type="button"
+      id="themeToggle"
+      class="flex items-center justify-between w-full border border-rule-faint rounded-[var(--radius)] bg-paper px-3 py-2 text-sm text-ink-soft hover:border-accent transition-colors duration-150 cursor-pointer"
+      aria-label="Cambiar entre tema claro y oscuro"
+    >
+      <span>Tema</span>
+      <span class="font-mono text-xs text-muted" id="themeLabel">claro</span>
+    </button>
+    <p class="font-mono text-[11px] leading-relaxed text-muted">
+      <span class="text-online">●</span> Todo se procesa en tu navegador.<br />
+      Nada de lo que pegues sale de aquí.
+    </p>
+    <p class="font-mono text-[11px] text-muted">
+      <a href="https://eduolihez.com" target="_blank" rel="noopener noreferrer" class="hover:text-accent underline underline-offset-2">eduolihez.com</a>
+      ·
+      <a href="https://github.com/eduolihez/eduolihez.github.io" target="_blank" rel="noopener noreferrer" class="hover:text-accent underline underline-offset-2">código</a>
+    </p>
+  </div>
+</aside>
+
+<script>
+  const sidebar = document.getElementById('sidebar');
+  const backdrop = document.getElementById('sideBackdrop');
+
+  const setOpen = (open: boolean) => {
+    sidebar?.toggleAttribute('data-open', open);
+    backdrop?.toggleAttribute('data-open', open);
+    document.getElementById('menuBtn')?.setAttribute('aria-expanded', String(open));
+  };
+
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    if (t.closest('#menuBtn')) setOpen(!sidebar?.hasAttribute('data-open'));
+    else if (t.closest('#sideBackdrop')) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setOpen(false);
+  });
+
+  // Tema: la preferencia se guarda solo en este navegador.
+  const label = document.getElementById('themeLabel');
+  const paint = () => {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    if (label) label.textContent = dark ? 'oscuro' : 'claro';
+  };
+  paint();
+  document.getElementById('themeToggle')?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('bth-theme', next); } catch {}
+    paint();
+  });
+</script>

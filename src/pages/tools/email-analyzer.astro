@@ -11,7 +11,7 @@ import Footer from '../../components/Footer.astro';
 
     <!-- Breadcrumb & Header -->
     <div class="mb-10 pb-8 border-b border-rule-faint">
-      <a href="/#herramientas" class="inline-flex items-center gap-1.5 font-mono text-xs text-muted hover:text-stamp transition-colors duration-150 mb-5 group">
+      <a href="/#herramientas" class="inline-flex items-center gap-1.5 font-mono text-xs text-muted hover:text-accent transition-colors duration-150 mb-5 group">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform duration-200">
           <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
         </svg>
@@ -42,7 +42,7 @@ import Footer from '../../components/Footer.astro';
           <!-- Drag and Drop EML Zone -->
           <div
             id="dropzone"
-            class="border border-dashed border-rule-faint hover:border-ink p-6 text-center cursor-pointer transition-colors duration-200 group flex flex-col items-center justify-center min-h-[120px]"
+            class="border border-dashed border-rule-faint hover:border-accent p-6 text-center cursor-pointer transition-colors duration-200 group flex flex-col items-center justify-center min-h-[120px]"
           >
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-8 h-8 text-muted mb-2 transition-colors duration-200">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
@@ -60,7 +60,7 @@ import Footer from '../../components/Footer.astro';
             <textarea
               id="headerInput"
               rows="12"
-              class="w-full bg-paper-dim border border-rule-faint focus:border-ink p-4 pr-28 text-xs font-mono text-ink placeholder-muted-dim focus:outline-none transition-colors duration-150 resize-y min-h-[220px]"
+              class="w-full bg-paper-dim border border-rule-faint focus:border-accent p-4 pr-28 text-xs font-mono text-ink placeholder-muted-dim focus:outline-none transition-colors duration-150 resize-y min-h-[220px]"
               placeholder="O pega aquí las cabeceras completas de tu correo en bruto (comenzando con 'Received:', 'Delivered-To:', etc.)..."
             ></textarea>
           </div>
@@ -70,7 +70,7 @@ import Footer from '../../components/Footer.astro';
         <div class="mt-6 flex items-center justify-between pt-4 border-t border-rule-faint">
           <button
             id="btnAnalyze"
-            class="px-5 py-2.5 bg-ink text-paper hover:bg-ink-soft font-semibold text-xs transition-colors duration-150 cursor-pointer flex items-center gap-1.5"
+            class="px-5 py-2.5 bg-accent text-accent-ink hover:bg-accent-hover font-semibold text-xs transition-colors duration-150 cursor-pointer flex items-center gap-1.5"
           >
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5">
               <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
@@ -80,7 +80,7 @@ import Footer from '../../components/Footer.astro';
 
           <button
             id="btnClear"
-            class="px-4 py-2.5 border border-transparent hover:border-stamp hover:bg-stamp-tint text-muted hover:text-stamp font-semibold text-xs transition-colors duration-150 cursor-pointer"
+            class="px-4 py-2.5 border border-transparent hover:border-stamp hover:bg-stamp-tint text-muted hover:text-accent font-semibold text-xs transition-colors duration-150 cursor-pointer"
           >
             Limpiar
           </button>
@@ -128,7 +128,7 @@ import Footer from '../../components/Footer.astro';
 
             <button
               id="btnDownloadReport"
-              class="w-full md:w-auto px-4 py-2.5 bg-ink text-paper hover:bg-ink-soft font-semibold text-xs transition-colors duration-150 cursor-pointer flex items-center justify-center gap-1.5 shrink-0"
+              class="w-full md:w-auto px-4 py-2.5 bg-accent text-accent-ink hover:bg-accent-hover font-semibold text-xs transition-colors duration-150 cursor-pointer flex items-center justify-center gap-1.5 shrink-0"
             >
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
@@ -597,13 +597,13 @@ import Footer from '../../components/Footer.astro';
 
         // Node Dot
         const dot = document.createElement('div');
-        dot.className = 'absolute left-0 top-1 w-6 h-6 rounded-full bg-paper border border-rule-faint flex items-center justify-center text-[10px] font-mono font-bold text-muted group-hover:border-ink group-hover:text-ink transition-colors duration-200';
+        dot.className = 'absolute left-0 top-1 w-6 h-6 rounded-full bg-paper border border-rule-faint flex items-center justify-center text-[10px] font-mono font-bold text-muted group-hover:border-accent group-hover:text-ink transition-colors duration-200';
         dot.textContent = hop.hopNumber.toString();
         hopDiv.appendChild(dot);
 
         // Content
         const contentDiv = document.createElement('div');
-        contentDiv.className = 'border border-rule-faint p-4 transition-colors duration-200 hover:border-ink';
+        contentDiv.className = 'border border-rule-faint p-4 transition-colors duration-200 hover:border-accent';
 
         // Hop Title (Sender -> Receiver)
         const title = document.createElement('div');

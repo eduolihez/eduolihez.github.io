@@ -11,7 +11,7 @@ import Footer from '../../components/Footer.astro';
 
     <!-- Breadcrumb & Header -->
     <div class="mb-10 pb-8 border-b border-rule-faint">
-      <a href="/#herramientas" class="inline-flex items-center gap-1.5 font-mono text-xs text-muted hover:text-stamp transition-colors duration-150 mb-5 group">
+      <a href="/#herramientas" class="inline-flex items-center gap-1.5 font-mono text-xs text-muted hover:text-accent transition-colors duration-150 mb-5 group">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform duration-200">
           <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
         </svg>
@@ -42,7 +42,7 @@ import Footer from '../../components/Footer.astro';
           <textarea
             id="iocInput"
             rows="12"
-            class="w-full bg-paper-dim border border-rule-faint focus:border-ink p-4 text-sm font-mono text-ink placeholder-muted-dim focus:outline-none transition-colors duration-150 resize-y min-h-[220px]"
+            class="w-full bg-paper-dim border border-rule-faint focus:border-accent p-4 text-sm font-mono text-ink placeholder-muted-dim focus:outline-none transition-colors duration-150 resize-y min-h-[220px]"
             placeholder="Pega aquí el texto que contenga las URLs, IPs (ej: 192.168.1.1 o http://malicious.domain), correos o hashes (MD5, SHA-256)..."
           ></textarea>
         </div>
@@ -51,7 +51,7 @@ import Footer from '../../components/Footer.astro';
         <div class="mt-6 flex flex-wrap items-center gap-3 pt-4 border-t border-rule-faint">
           <button
             id="btnDefang"
-            class="px-5 py-2.5 bg-ink text-paper hover:bg-ink-soft font-semibold text-xs transition-colors duration-150 cursor-pointer flex items-center gap-1.5"
+            class="px-5 py-2.5 bg-accent text-accent-ink hover:bg-accent-hover font-semibold text-xs transition-colors duration-150 cursor-pointer flex items-center gap-1.5"
           >
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.57-.598-3.75h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
@@ -61,7 +61,7 @@ import Footer from '../../components/Footer.astro';
 
           <button
             id="btnRefang"
-            class="px-4 py-2.5 border border-rule-faint hover:border-ink text-ink-soft hover:text-ink font-semibold text-xs transition-colors duration-150 cursor-pointer flex items-center gap-1.5"
+            class="px-4 py-2.5 border border-rule-faint hover:border-accent text-ink-soft hover:text-ink font-semibold text-xs transition-colors duration-150 cursor-pointer flex items-center gap-1.5"
           >
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 21m0 0l-.813-5.096m.813 5.096h4.5M16.5 13.5V8.25A6 6 0 0012 2.25v0A6 6 0 006 8.25v5.25m10.5 0H6.002" />
@@ -71,7 +71,7 @@ import Footer from '../../components/Footer.astro';
 
           <button
             id="btnExtract"
-            class="px-4 py-2.5 border border-rule-faint hover:border-ink text-ink-soft hover:text-ink font-semibold text-xs transition-colors duration-150 cursor-pointer flex items-center gap-1.5"
+            class="px-4 py-2.5 border border-rule-faint hover:border-accent text-ink-soft hover:text-ink font-semibold text-xs transition-colors duration-150 cursor-pointer flex items-center gap-1.5"
           >
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5">
               <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
@@ -81,7 +81,7 @@ import Footer from '../../components/Footer.astro';
 
           <button
             id="btnClear"
-            class="px-4 py-2.5 border border-transparent hover:border-stamp hover:bg-stamp-tint text-muted hover:text-stamp font-semibold text-xs transition-colors duration-150 cursor-pointer ml-auto"
+            class="px-4 py-2.5 border border-transparent hover:border-stamp hover:bg-stamp-tint text-muted hover:text-accent font-semibold text-xs transition-colors duration-150 cursor-pointer ml-auto"
           >
             Limpiar
           </button>
@@ -101,7 +101,7 @@ import Footer from '../../components/Footer.astro';
             <div class="flex gap-2">
               <button
                 id="btnDownloadJson"
-                class="px-3 py-1.5 border border-rule-faint hover:border-ink text-ink-soft hover:text-ink text-[11px] font-semibold transition-colors duration-150 flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                class="px-3 py-1.5 border border-rule-faint hover:border-accent text-ink-soft hover:text-ink text-[11px] font-semibold transition-colors duration-150 flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                 disabled
               >
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5">
@@ -112,7 +112,7 @@ import Footer from '../../components/Footer.astro';
 
               <button
                 id="btnCopy"
-                class="px-3 py-1.5 border border-rule-faint hover:border-ink text-ink-soft hover:text-ink text-[11px] font-semibold transition-colors duration-150 flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                class="px-3 py-1.5 border border-rule-faint hover:border-accent text-ink-soft hover:text-ink text-[11px] font-semibold transition-colors duration-150 flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                 disabled
               >
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3.5 h-3.5">

@@ -2,122 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import ToolCard from '../components/ToolCard.astro';
+import { tools, externalProjects } from '../data/tools';
 import kevData from '../data/kev.json';
 
-// Tools catalog. `group` drives which homepage section a card renders in:
-// "site" = built into Blue Team Hub (client-side, this repo). "external" =
-// lives elsewhere (another repo, the portfolio site), just linked from here.
-// kev-watch has no href of its own anymore: it's rendered inline in section
-// 02 below instead of living behind a separate route.
-const tools = [
-  {
-    id: "defanger",
-    title: "IOC Defanger & Extractor",
-    description: "Desarma (defang) e higieniza de forma segura direcciones IP, URLs y correos electrónicos para tus informes, o extrae IOCs directamente desde texto crudo en segundos.",
-    badge: "DISPONIBLE",
-    badgeColor: "",
-    href: "/tools/defanger",
-    actionText: "Abrir Herramienta",
-    disabled: false,
-    group: "site",
-  },
-  {
-    id: "email-analyzer",
-    title: "Email Header Analyzer",
-    description: "Analiza cabeceras crudas de correos sospechosos o ficheros .eml de forma visual. Comprueba la autenticación SPF, DKIM, DMARC y representa los saltos de red.",
-    badge: "DISPONIBLE",
-    badgeColor: "",
-    href: "/tools/email-analyzer",
-    actionText: "Abrir Herramienta",
-    disabled: false,
-    group: "site",
-  },
-  {
-    id: "yara-generator",
-    title: "Generador de Reglas YARA",
-    description: "Escribe y valida reglas de detección YARA sin errores de sintaxis a través de un asistente paso a paso con analizador (linter) integrado en tiempo real.",
-    badge: "DISPONIBLE",
-    badgeColor: "",
-    href: "/tools/yara-generator",
-    actionText: "Abrir Herramienta",
-    disabled: false,
-    group: "site",
-  },
-  {
-    id: "playbooks",
-    title: "Playbooks Interactivos",
-    description: "Árboles de decisión interactivos para diagnosticar incidentes de seguridad (Phishing, Malware, Fuerza Bruta) con recomendaciones y consultas SIEM automáticas.",
-    badge: "DISPONIBLE",
-    badgeColor: "",
-    href: "/tools/playbooks",
-    actionText: "Abrir Herramienta",
-    disabled: false,
-    group: "site",
-  },
-  {
-    id: "decoder",
-    title: "Payload Decoder & Deobfuscator",
-    description: "Decodifica Base64 (UTF-8/UTF-16LE), URL, Hex y desofusca scripts de PowerShell limpiando concatenaciones y backticks de forma local.",
-    badge: "DISPONIBLE",
-    badgeColor: "",
-    href: "/tools/decoder",
-    actionText: "Abrir Herramienta",
-    disabled: false,
-    group: "site",
-  },
-  {
-    id: "osint-hub",
-    title: "OSINT Hub & Enlaces Externos",
-    description: "Genera consultas rápidas OSINT extrayendo y vinculando IPs, dominios y hashes a motores externos (VirusTotal, AbuseIPDB) con directorio de recursos.",
-    badge: "DISPONIBLE",
-    badgeColor: "",
-    href: "/tools/osint-hub",
-    actionText: "Abrir Herramienta",
-    disabled: false,
-    group: "site",
-  },
-  {
-    id: "kev-watch",
-    title: "KEV Watch",
-    description: "Vigilancia automatizada (GitHub Actions) del catálogo CISA KEV: vulnerabilidades con explotación activa confirmada, integrada aquí mismo, sin salir de la página.",
-    badge: "AUTOMATIZADO",
-    badgeColor: "",
-    href: "#kev-watch",
-    actionText: "Ver aquí abajo",
-    disabled: false,
-    group: "site",
-  },
-  {
-    id: "passwdcentinel",
-    title: "Password Sentinel",
-    description: "Visita el proyecto oficial de tu extensión de Chrome para auditar contraseñas y verificar filtraciones vía API de Have I Been Pwned.",
-    badge: "EXTENSIÓN CHROME",
-    badgeColor: "",
-    href: "https://eduolihez.com/projects/passwdcentinel/",
-    actionText: "Ir a eduolihez.com",
-    disabled: false,
-    external: true,
-    group: "site",
-  },
-  {
-    id: "followguard",
-    title: "FollowGuard OSINT",
-    description: "Visualiza el desarrollo de tu herramienta de ciberinteligencia en redes sociales para detectar perfiles falsos y bots.",
-    badge: "EN DESARROLLO",
-    badgeColor: "",
-    href: "https://eduolihez.com/projects/followguard/",
-    actionText: "Ir a eduolihez.com",
-    disabled: false,
-    external: true,
-    group: "site",
-  }
-];
+const siteTools = tools.filter((t) => t.group === 'tools');
 
-const siteTools = tools.filter((t) => t.group === "site");
-
-// KEV Watch data — same source and logic as the (now retired) standalone
-// /tools/kev-watch page, rendered inline instead of behind a route.
 const { lastUpdated, totalTracked, recentAdditions, ransomwareTracked, dueSoon } = kevData as {
   lastUpdated: string;
   totalTracked: number;
@@ -127,118 +16,139 @@ const { lastUpdated, totalTracked, recentAdditions, ransomwareTracked, dueSoon }
 };
 
 const formatDate = (d: string) =>
-  new Date(d + 'T00:00:00Z').toLocaleDateString('es-ES', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  });
+  new Date(d + 'T00:00:00Z').toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' });
 
 const isOverdue = (dueDate: string | null) =>
   !!dueDate && new Date(dueDate + 'T00:00:00Z').getTime() < Date.now();
+
+const flow = ['Extraer IOCs', 'Defang', 'OSINT Hub', 'Informe'];
 ---
 
-<Layout title="Blue Team Hub | Eduardo Olivares" description="Portal de herramientas estáticas de ciberseguridad para analistas SOC y respuesta a incidentes.">
+<Layout title="Blue Team Hub | Eduardo Olivares" description="Banco de trabajo de ciberseguridad para analistas SOC: pega un IOC, unas cabeceras o un payload y se abre la herramienta adecuada. Todo en tu navegador.">
   <Header activeTab="inicio" />
 
   <main class="w-full flex-grow">
-
-    <!-- Masthead -->
-    <section class="max-w-[1040px] mx-auto px-6 sm:px-7 pt-16 pb-12 border-b-2 border-ink">
-      <div class="flex items-center justify-between gap-4 font-mono text-[11px] sm:text-xs uppercase tracking-wide text-muted mb-7">
-        <span>Blue Team Hub <span class="text-stamp">·</span> Portal de herramientas SOC</span>
-        <span class="hidden sm:inline">eduolihez.github.io</span>
-      </div>
-
-      <h1 class="trace font-extrabold tracking-tight leading-[0.98] mb-5 max-w-[15ch]" style="font-size:clamp(2.5rem, 6.2vw, 4.6rem);">
-        Herramientas para operar, <span class="text-stamp">no para hojear.</span>
+    <!-- Banco: caja de pegado -->
+    <section class="max-w-[1040px] mx-auto px-6 sm:px-7 pt-12 lg:pt-16 pb-10">
+      <p class="font-mono text-xs text-muted mb-4">
+        <span class="text-online">●</span> Todo se procesa en tu navegador
+      </p>
+      <h1 class="font-extrabold tracking-tight leading-[1.05] mb-3" style="font-size:clamp(2rem, 4.6vw, 3.2rem);">
+        Pega lo que tengas.<br /><span class="text-accent">Te digo qué es.</span>
       </h1>
-
-      <p class="text-lg text-ink-soft max-w-[54ch] mb-6">
-        Utilidades 100% del lado del cliente para analistas SOC y threat hunters. Nada de lo que pegues aquí sale de tu navegador.
+      <p class="text-ink-soft max-w-[58ch] mb-7">
+        IPs, URLs, hashes, cabeceras de correo, Base64, un CVE o una regla YARA. Lo reconozco y abro la herramienta con el texto ya cargado.
       </p>
 
-      <p class="font-mono text-xs text-muted">
-        Por <strong class="text-ink font-semibold">Eduardo Olivares</strong> — complemento de <a href="https://eduolihez.com" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-stamp">eduolihez.com</a>
-      </p>
-    </section>
+      <div class="border border-rule bg-paper p-4 sm:p-5">
+        <label for="pasteBox" class="sr-only">Pega aquí el texto a analizar</label>
+        <textarea
+          id="pasteBox"
+          rows="6"
+          spellcheck="false"
+          placeholder="Pega aquí: 185.220.101.4, hxxps://evil[.]com/a, cabeceras de un .eml, powershell -enc …, CVE-2024-3400…"
+          class="w-full bg-canvas border border-rule-faint focus:border-accent rounded-[var(--radius)] px-4 py-3 text-sm font-mono text-ink placeholder-muted-dim focus:outline-none transition-colors duration-150 resize-y"
+        ></textarea>
 
-    <!-- Stat strip -->
-    <section class="max-w-[1040px] mx-auto grid grid-cols-3 border-b-2 border-ink">
-      <div class="px-6 sm:px-7 py-6 border-r border-rule-faint">
-        <div class="font-mono font-semibold text-ink" style="font-size:clamp(1.6rem, 3.4vw, 2.4rem);">{totalTracked.toLocaleString('es-ES')}</div>
-        <div class="text-sm text-muted mt-2">CVEs en seguimiento</div>
-      </div>
-      <div class="px-6 sm:px-7 py-6 border-r border-rule-faint">
-        <div class="font-mono font-semibold text-stamp" style="font-size:clamp(1.6rem, 3.4vw, 2.4rem);">{ransomwareTracked.toLocaleString('es-ES')}</div>
-        <div class="text-sm text-muted mt-2">con uso confirmado en ransomware</div>
-      </div>
-      <div class="px-6 sm:px-7 py-6">
-        <div class="font-mono font-semibold text-ink" style="font-size:clamp(1.6rem, 3.4vw, 2.4rem);">{formatDate(lastUpdated)}</div>
-        <div class="text-sm text-muted mt-2">última comprobación del catálogo CISA</div>
-      </div>
-    </section>
-
-    <!-- 01 — Herramientas -->
-    <section id="herramientas" class="max-w-[1040px] mx-auto px-6 sm:px-7 py-14 border-b border-rule-faint scroll-mt-20">
-      <div class="flex items-baseline gap-4 mb-2">
-        <span class="font-mono text-sm text-stamp">01</span>
-        <h2 class="text-2xl font-bold">Herramientas</h2>
-      </div>
-      <p class="text-sm text-muted max-w-[62ch] mb-8">
-        Siete utilidades del lado del cliente, más dos proyectos hermanos alojados en eduolihez.com. KEV Watch vive aquí mismo, no detrás de un enlace.
-      </p>
-
-      <ul class="border-t border-rule-faint list-none m-0 p-0">
-        {siteTools.map((tool, i) => <ToolCard tool={tool} index={i + 1} />)}
-      </ul>
-    </section>
-
-    <!-- 02 — KEV Watch (embedded, not a separate app) -->
-    <section id="kev-watch" class="max-w-[1040px] mx-auto px-6 sm:px-7 py-14 border-b border-rule-faint scroll-mt-20">
-      <div class="flex items-baseline gap-4 mb-2">
-        <span class="font-mono text-sm text-stamp">02</span>
-        <h2 class="text-2xl font-bold">KEV Watch</h2>
-      </div>
-      <p class="text-sm text-muted max-w-[64ch] mb-8">
-        Vigilancia automatizada del catálogo <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-stamp">CISA KEV</a>: vulnerabilidades con explotación activa confirmada, no CVEs teóricos. Un <a href="https://github.com/eduolihez/eduolihez.github.io/blob/main/.github/workflows/kev-watch.yml" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-stamp">GitHub Action</a> descarga el catálogo, calcula qué ha cambiado y redespliega esta misma página — sin intervención manual.
-      </p>
-
-      <div class="grid grid-cols-2 sm:grid-cols-4 border-t border-b border-ink mb-6">
-        <div class="py-3.5 pr-3 border-r border-rule-faint">
-          <div class="font-mono font-semibold text-lg">{totalTracked.toLocaleString('es-ES')}</div>
-          <div class="text-[11px] uppercase tracking-wide text-muted mt-1">Tracked</div>
+        <div class="flex flex-wrap items-center gap-3 mt-3 min-h-10">
+          <ul id="chips" class="flex flex-wrap gap-2 list-none m-0 p-0" aria-live="polite"></ul>
+          <span id="hint" class="font-mono text-xs text-muted">Esperando texto…</span>
+          <a
+            id="openBtn"
+            href="#"
+            hidden
+            class="ml-auto bg-accent text-accent-ink hover:bg-accent-hover rounded-[var(--radius)] px-4 py-2 text-sm font-semibold transition-colors duration-150"
+          >
+            Abrir
+          </a>
         </div>
-        <div class="py-3.5 px-3 border-r border-rule-faint sm:border-r">
-          <div class="font-mono font-semibold text-lg text-stamp">{ransomwareTracked.toLocaleString('es-ES')}</div>
+      </div>
+
+      <!-- Flujo entre herramientas -->
+      <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-6 list-none m-0 p-0 font-mono text-xs text-muted" aria-label="Flujo típico de trabajo">
+        {flow.map((step, i) => (
+          <li class="flex items-center gap-2">
+            <span class="border border-rule-faint rounded-md bg-paper px-2.5 py-1 text-ink-soft">{step}</span>
+            {i < flow.length - 1 && <span aria-hidden="true">→</span>}
+          </li>
+        ))}
+        <li class="ml-1">el resultado pasa de una a otra sin copiar y pegar</li>
+      </ol>
+    </section>
+
+    <!-- Herramientas -->
+    <section id="herramientas" class="max-w-[1040px] mx-auto px-6 sm:px-7 pb-12 scroll-mt-20">
+      <h2 class="text-xl font-bold mb-5">Herramientas</h2>
+      <ul class="grid gap-3 sm:grid-cols-2 list-none m-0 p-0">
+        {siteTools.map((t) => (
+          <li>
+            <a
+              href={t.href}
+              class="block h-full border border-rule-faint hover:border-accent bg-paper rounded-[var(--radius)] p-5 transition-colors duration-150"
+            >
+              <span class="block font-semibold text-ink">{t.title}</span>
+              <span class="block text-sm text-ink-soft mt-1">{t.short}</span>
+              <span class="block font-mono text-[11px] text-muted mt-3">acepta: {t.acceptsLabel}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <p class="font-mono text-xs text-muted mt-5">
+        Proyectos hermanos:
+        {externalProjects.map((p, i) => (
+          <>
+            {i > 0 && ' · '}
+            <a href={p.href} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-accent">{p.title}</a>
+          </>
+        ))}
+      </p>
+    </section>
+
+    <!-- KEV Watch -->
+    <section id="kev-watch" class="max-w-[1040px] mx-auto px-6 sm:px-7 py-12 border-t border-rule-faint scroll-mt-20">
+      <h2 class="text-xl font-bold mb-2">KEV Watch</h2>
+      <p class="text-sm text-muted max-w-[64ch] mb-7">
+        Vigilancia del catálogo <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-accent">CISA KEV</a>: vulnerabilidades con explotación activa confirmada. Un <a href="https://github.com/eduolihez/eduolihez.github.io/blob/main/.github/workflows/kev-watch.yml" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-accent">GitHub Action</a> descarga el catálogo, calcula qué ha cambiado y redespliega esta página.
+      </p>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+        <div class="border border-rule-faint bg-paper rounded-[var(--radius)] p-4">
+          <div class="font-mono font-semibold text-xl">{totalTracked.toLocaleString('es-ES')}</div>
+          <div class="text-[11px] uppercase tracking-wide text-muted mt-1">En seguimiento</div>
+        </div>
+        <div class="border border-rule-faint bg-paper rounded-[var(--radius)] p-4">
+          <div class="font-mono font-semibold text-xl text-stamp">{ransomwareTracked.toLocaleString('es-ES')}</div>
           <div class="text-[11px] uppercase tracking-wide text-muted mt-1">Ransomware</div>
         </div>
-        <div class="py-3.5 px-3 border-r border-rule-faint">
-          <div class="font-mono font-semibold text-lg text-stamp">{dueSoon.length}</div>
+        <div class="border border-rule-faint bg-paper rounded-[var(--radius)] p-4">
+          <div class="font-mono font-semibold text-xl text-stamp">{dueSoon.length}</div>
           <div class="text-[11px] uppercase tracking-wide text-muted mt-1">Plazos &lt; 7 días</div>
         </div>
-        <div class="py-3.5 pl-3">
-          <div class="font-mono font-semibold text-lg">{formatDate(lastUpdated)}</div>
+        <div class="border border-rule-faint bg-paper rounded-[var(--radius)] p-4">
+          <div class="font-mono font-semibold text-xl">{formatDate(lastUpdated)}</div>
           <div class="text-[11px] uppercase tracking-wide text-muted mt-1">Última pasada</div>
         </div>
       </div>
 
+      <label for="kevFilter" class="sr-only">Filtrar por CVE, fabricante o producto</label>
       <input
         id="kevFilter"
         type="text"
         placeholder="Filtrar por CVE, fabricante o producto…"
-        class="w-full border border-rule-faint focus:border-ink px-4 py-2.5 text-sm text-ink placeholder-muted-dim focus:outline-none transition-colors duration-150 mb-6 font-mono"
+        class="w-full border border-rule-faint focus:border-accent rounded-[var(--radius)] bg-paper px-4 py-2.5 text-sm text-ink placeholder-muted-dim focus:outline-none transition-colors duration-150 mb-5 font-mono"
       />
 
       <div id="kevList">
         {recentAdditions.length === 0 && (
-          <div class="border border-rule-faint py-10 text-center text-sm text-muted">
+          <div class="border border-rule-faint rounded-[var(--radius)] py-10 text-center text-sm text-muted">
             Sin novedades en los últimos 45 días.
           </div>
         )}
         <div class="table-scroll overflow-x-auto">
           <table class="w-full border-collapse font-mono text-sm min-w-[640px]">
             <thead>
-              <tr class="border-b border-ink">
+              <tr class="border-b border-rule">
                 <th class="text-left font-semibold text-[11px] uppercase tracking-wide text-muted py-3 pr-4">CVE</th>
                 <th class="text-left font-semibold text-[11px] uppercase tracking-wide text-muted py-3 pr-4">Producto</th>
                 <th class="text-left font-semibold text-[11px] uppercase tracking-wide text-muted py-3 pr-4">Vulnerabilidad</th>
@@ -249,18 +159,18 @@ const isOverdue = (dueDate: string | null) =>
               {recentAdditions.map((v: any) => (
                 <tr class="kev-entry border-b border-rule-faint align-top" data-search={`${v.cveID} ${v.vendorProject} ${v.product}`.toLowerCase()}>
                   <td class="py-4 pr-4">
-                    <a href={`https://nvd.nist.gov/vuln/detail/${v.cveID}`} target="_blank" rel="noopener noreferrer" class="font-semibold hover:text-stamp underline underline-offset-2">{v.cveID}</a>
+                    <a href={`https://nvd.nist.gov/vuln/detail/${v.cveID}`} target="_blank" rel="noopener noreferrer" class="font-semibold hover:text-accent underline underline-offset-2">{v.cveID}</a>
                     <span class="block text-muted text-xs mt-1">{v.vendorProject}</span>
                   </td>
                   <td class="py-4 pr-4 text-ink-soft">{v.product}</td>
                   <td class="py-4 pr-4 text-ink-soft">
                     {v.vulnerabilityName}
                     {v.knownRansomware && (
-                      <span class="inline-block ml-2 border border-stamp bg-stamp-tint text-stamp text-[10px] uppercase tracking-wide px-1.5 py-0.5 align-middle">Ransomware</span>
+                      <span class="inline-block ml-2 border border-stamp bg-stamp-tint text-stamp rounded text-[10px] uppercase tracking-wide px-1.5 py-0.5 align-middle">Ransomware</span>
                     )}
                   </td>
-                  <td class={`py-4 whitespace-nowrap ${v.dueDate && !isOverdue(v.dueDate) ? "text-stamp" : "text-muted"}`}>
-                    {v.dueDate ? formatDate(v.dueDate) : "—"}
+                  <td class={`py-4 whitespace-nowrap ${v.dueDate && !isOverdue(v.dueDate) ? 'text-stamp' : 'text-muted'}`}>
+                    {v.dueDate ? formatDate(v.dueDate) : '—'}
                   </td>
                 </tr>
               ))}
@@ -271,24 +181,68 @@ const isOverdue = (dueDate: string | null) =>
 
       <p class="font-mono text-xs text-muted mt-6">
         Fuente: CISA Known Exploited Vulnerabilities Catalog ·
-        <a href="https://github.com/eduolihez/kev-digest" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-stamp ml-1">Ver el proyecto que genera estos datos →</a>
+        <a href="https://github.com/eduolihez/kev-digest" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-accent ml-1">Ver el proyecto que genera estos datos →</a>
       </p>
     </section>
-
   </main>
 
   <Footer />
 </Layout>
 
 <script>
+  import { detect } from '../lib/detect';
+  import { sendHandoff } from '../lib/handoff';
+
+  // Filtro de KEV
   const filterInput = document.getElementById('kevFilter') as HTMLInputElement;
   const entries = document.querySelectorAll<HTMLElement>('.kev-entry');
-
   filterInput?.addEventListener('input', () => {
     const q = filterInput.value.trim().toLowerCase();
     entries.forEach((el) => {
-      const match = !q || (el.dataset.search || '').includes(q);
-      el.classList.toggle('hidden', !match);
+      el.classList.toggle('hidden', !!q && !(el.dataset.search || '').includes(q));
     });
+  });
+
+  // Caja de pegado
+  const box = document.getElementById('pasteBox') as HTMLTextAreaElement;
+  const chips = document.getElementById('chips')!;
+  const hint = document.getElementById('hint')!;
+  const openBtn = document.getElementById('openBtn') as HTMLAnchorElement;
+
+  const refresh = () => {
+    const found = detect(box.value);
+    chips.replaceChildren();
+    if (found.length === 0) {
+      hint.hidden = false;
+      hint.textContent = box.value.trim() ? 'No reconozco el formato. Elige una herramienta abajo.' : 'Esperando texto…';
+      openBtn.hidden = true;
+      return;
+    }
+    hint.hidden = true;
+    for (const d of found) {
+      const li = document.createElement('li');
+      li.className = 'border border-accent bg-accent-tint text-ink rounded-full px-3 py-1 text-xs font-mono';
+      li.textContent = d.count ? `${d.label} · ${d.count}` : d.label;
+      chips.append(li);
+    }
+    const first = found[0];
+    openBtn.href = first.href;
+    openBtn.textContent = `Abrir en ${first.label} →`;
+    openBtn.hidden = false;
+  };
+
+  box.addEventListener('input', refresh);
+  openBtn.addEventListener('click', () => {
+    const first = detect(box.value)[0];
+    // Los CVE van a KEV Watch (misma página): no hay campo al que traspasar texto.
+    if (first && first.kind !== 'cve') sendHandoff(box.value, 'portada');
+    else if (first?.kind === 'cve') {
+      const m = box.value.match(/CVE-\d{4}-\d{4,7}/i);
+      const f = document.getElementById('kevFilter') as HTMLInputElement;
+      if (m && f) {
+        f.value = m[0];
+        f.dispatchEvent(new Event('input'));
+      }
+    }
   });
 </script>

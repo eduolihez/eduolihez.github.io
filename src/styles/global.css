@@ -1,20 +1,76 @@
 @import "tailwindcss";
 
-@theme {
-  --color-paper: #FDFDFB;
-  --color-paper-dim: #F3F2EE;
-  --color-ink: #0B0B0A;
-  --color-ink-soft: #3A3936;
-  --color-muted: #807E77;
-  --color-muted-dim: #AFACA3;
-  --color-rule: #0B0B0A;
-  --color-rule-faint: #DEDCD4;
-  --color-stamp: #C1291B;
-  --color-stamp-tint: #FBEAE7;
-  --color-online: #3E6B4F;
+/* Sistema "Taller" (maqueta B). Los nombres de token se conservan del diseño
+   anterior (paper, ink, muted, rule-faint, stamp) para que las seis
+   herramientas se restilen solas; solo cambian sus valores. Claro y oscuro
+   viven en variables --c-*; el tema se fija con data-theme en <html>. */
 
-  --font-sans: 'Geist', 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: 'Geist Mono', 'SFMono-Regular', Consolas, monospace;
+:root {
+  color-scheme: light;
+  --c-canvas: #F3F4F6;      /* fondo de la página */
+  --c-paper: #FFFFFF;       /* paneles y tarjetas */
+  --c-paper-dim: #F3F4F6;   /* campos de texto dentro de un panel */
+  --c-side: #FFFFFF;        /* barra lateral */
+  --c-ink: #14181F;
+  --c-ink-soft: #3C4452;
+  --c-muted: #6B7482;
+  --c-muted-dim: #8A93A1;
+  --c-rule: #CBD0D8;
+  --c-rule-faint: #E2E5EA;
+  --c-stamp: #C1291B;       /* solo urgente: CVE crítico, ransomware, plazos */
+  --c-stamp-tint: #FDECEA;
+  --c-accent: #2B5FD9;      /* acciones y foco */
+  --c-accent-hover: #1F4DB8;
+  --c-accent-ink: #FFFFFF;
+  --c-accent-tint: #E8EFFD;
+  --c-online: #1F7A4D;
+  --radius: 10px;
+  --shadow-panel: 0 1px 2px rgba(20, 24, 31, 0.06);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --c-canvas: #0F1218;
+  --c-paper: #171B23;
+  --c-paper-dim: #0F1218;
+  --c-side: #12151C;
+  --c-ink: #E8EBF0;
+  --c-ink-soft: #B9C0CC;
+  --c-muted: #8C95A4;
+  --c-muted-dim: #6A7585;
+  --c-rule: #323A48;
+  --c-rule-faint: #242A35;
+  --c-stamp: #FF7A6B;
+  --c-stamp-tint: #3A1B18;
+  --c-accent: #6E9BFF;
+  --c-accent-hover: #8AB0FF;
+  --c-accent-ink: #0F1218;
+  --c-accent-tint: #1A2540;
+  --c-online: #58C48E;
+  --shadow-panel: none;
+}
+
+@theme {
+  --color-canvas: var(--c-canvas);
+  --color-paper: var(--c-paper);
+  --color-paper-dim: var(--c-paper-dim);
+  --color-side: var(--c-side);
+  --color-ink: var(--c-ink);
+  --color-ink-soft: var(--c-ink-soft);
+  --color-muted: var(--c-muted);
+  --color-muted-dim: var(--c-muted-dim);
+  --color-rule: var(--c-rule);
+  --color-rule-faint: var(--c-rule-faint);
+  --color-stamp: var(--c-stamp);
+  --color-stamp-tint: var(--c-stamp-tint);
+  --color-accent: var(--c-accent);
+  --color-accent-hover: var(--c-accent-hover);
+  --color-accent-ink: var(--c-accent-ink);
+  --color-accent-tint: var(--c-accent-tint);
+  --color-online: var(--c-online);
+
+  --font-sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
 }
 
 body {
@@ -26,44 +82,55 @@ code, pre, .font-mono {
 }
 
 ::selection {
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+/* Esquinas y paneles para las herramientas existentes sin reescribirlas.
+   Van en components para que cualquier utilidad de Tailwind las pise. */
+@layer components {
+  .border {
+    border-radius: var(--radius);
+  }
+  .border.p-4,
+  .border.p-5,
+  .border.p-6,
+  .border.p-8 {
+    background-color: var(--c-paper);
+    box-shadow: var(--shadow-panel);
+  }
+  .table-scroll {
+    border-radius: var(--radius);
+  }
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--color-paper-dim);
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-rule-faint);
+  background: var(--c-rule);
   border: 2px solid transparent;
   background-clip: padding-box;
+  border-radius: 8px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-muted-dim);
+  background: var(--c-muted-dim);
   background-clip: padding-box;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .trace {
-    position: relative;
-  }
-  .trace::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -0.16em;
-    height: 3px;
-    background: var(--color-ink);
-    transform-origin: left;
-    animation: draw 0.9s 0.2s cubic-bezier(0.65, 0, 0.15, 1) both;
-  }
-  @keyframes draw {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

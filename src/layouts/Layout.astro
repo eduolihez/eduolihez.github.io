@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import Sidebar from '../components/Sidebar.astro';
+import CommandPalette from '../components/CommandPalette.astro';
 
 interface Props {
   title?: string;
@@ -96,11 +98,42 @@ const graph = {
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tema antes de pintar, para evitar el parpadeo claro→oscuro. Solo
+         lee una preferencia local; si no hay, sigue al sistema. -->
+    <script is:inline>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('bth-theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
   </head>
-  <body class="bg-paper text-ink font-sans selection:bg-ink selection:text-paper antialiased min-h-screen relative overflow-x-hidden flex flex-col justify-between">
-    <div class="relative z-10 w-full flex flex-col min-h-screen">
-      <slot />
+  <body class="bg-canvas text-ink font-sans antialiased min-h-screen overflow-x-hidden">
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-accent focus:text-accent-ink focus:px-3 focus:py-2 focus:rounded-[var(--radius)]">Saltar al contenido</a>
+    <div class="lg:flex w-full">
+      <Sidebar />
+      <div id="contenido" class="flex-1 min-w-0 flex flex-col min-h-screen">
+        <slot />
+      </div>
     </div>
+    <CommandPalette />
+    <script>
+      // Si llegas a una herramienta con texto traspasado, lo carga en su campo.
+      import { takeHandoff, INPUT_BY_PATH, normPath } from '../lib/handoff';
+      const id = INPUT_BY_PATH[normPath(location.pathname)];
+      if (id) {
+        const h = takeHandoff();
+        const el = document.getElementById(id) as HTMLTextAreaElement | HTMLInputElement | null;
+        if (h && el) {
+          el.value = h.text;
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      }
+    </script>
   </body>
 </html>
