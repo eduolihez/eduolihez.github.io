@@ -13,9 +13,10 @@
   --c-side: #FFFFFF;        /* barra lateral */
   --c-ink: #14181F;
   --c-ink-soft: #3C4452;
-  --c-muted: #6B7482;
-  --c-muted-dim: #8A93A1;
+  --c-muted: #626B79;
+  --c-muted-dim: #656E7C;
   --c-rule: #CBD0D8;
+  --c-field: #858D9A;
   --c-rule-faint: #E2E5EA;
   --c-stamp: #C1291B;       /* solo urgente: CVE crítico, ransomware, plazos */
   --c-stamp-tint: #FDECEA;
@@ -37,8 +38,9 @@
   --c-ink: #E8EBF0;
   --c-ink-soft: #B9C0CC;
   --c-muted: #8C95A4;
-  --c-muted-dim: #6A7585;
+  --c-muted-dim: #98A1B0;
   --c-rule: #323A48;
+  --c-field: #7A8494;
   --c-rule-faint: #242A35;
   --c-stamp: #FF7A6B;
   --c-stamp-tint: #3A1B18;
@@ -60,6 +62,7 @@
   --color-muted: var(--c-muted);
   --color-muted-dim: var(--c-muted-dim);
   --color-rule: var(--c-rule);
+  --color-field: var(--c-field);
   --color-rule-faint: var(--c-rule-faint);
   --color-stamp: var(--c-stamp);
   --color-stamp-tint: var(--c-stamp-tint);

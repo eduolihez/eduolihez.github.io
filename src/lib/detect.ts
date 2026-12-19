@@ -49,7 +49,8 @@ function isEncoded(s: string): boolean {
   if (/(?:\\x[0-9A-Fa-f]{2}){4,}/.test(t)) return true;
   const compact = t.replace(/\s+/g, '');
   // Base64 largo y sin espacios entre palabras: poca ambigüedad con texto normal.
-  if (compact.length >= 24 && /^[A-Za-z0-9+/_-]+={0,2}$/.test(compact) && !/^[a-fA-F0-9]+$/.test(compact)) {
+  const mixed = /[A-Z]/.test(compact) && /[a-z]/.test(compact) && /\d|[+/=]/.test(compact);
+  if (mixed && compact.length >= 24 && /^[A-Za-z0-9+/_-]+={0,2}$/.test(compact) && !/^[a-fA-F0-9]+$/.test(compact)) {
     return t.split(/\s+/).length <= 3 || t.length / t.split(/\s+/).length > 20;
   }
   return false;
@@ -74,10 +75,9 @@ export function detect(input: string): Detection[] {
     out.push({ kind: 'encoded', label: 'Base64 / URL / PowerShell', toolId: 'decoder', href: '/tools/decoder' });
   }
 
-  const iocs =
-    count(RE_IPV4, s) + count(RE_HASH, s) + count(RE_URL, s) + count(RE_DOMAIN, s) -
-    // los dominios dentro de URLs ya cuentan como URL
-    0;
+  // Los dominios dentro de URLs ya cuentan como URL: se quitan antes de contar.
+  const sinUrls = s.replace(RE_URL, ' ');
+  const iocs = count(RE_IPV4, s) + count(RE_HASH, s) + count(RE_URL, s) + count(RE_DOMAIN, sinUrls);
   if (iocs > 0 && !out.some((d) => d.kind === 'headers' || d.kind === 'yara')) {
     out.push({ kind: 'ioc', label: 'Indicadores (IOCs)', toolId: 'defanger', href: '/tools/defanger', count: iocs });
   }

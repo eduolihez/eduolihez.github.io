@@ -21,13 +21,19 @@ const items = [
       spellcheck="false"
       placeholder="Escribe una herramienta…"
       aria-label="Filtrar herramientas"
-      class="w-full bg-transparent px-4 py-3.5 text-sm outline-none placeholder-muted-dim"
+      role="combobox"
+      aria-expanded="true"
+      aria-controls="paletteList"
+      aria-autocomplete="list"
+      class="w-full bg-transparent px-4 py-3.5 text-sm placeholder-muted-dim"
     />
   </div>
   <ul id="paletteList" role="listbox" class="list-none m-0 p-1.5 max-h-[50vh] overflow-y-auto">
-    {items.map((it) => (
-      <li role="option" data-label={`${it.label} ${it.hint}`.toLowerCase()}>
+    {items.map((it, n) => (
+      <li role="presentation" data-label={`${it.label} ${it.hint}`.toLowerCase()}>
         <a
+          role="option"
+          id={`pal-${n}`}
           href={it.href}
           target={it.external ? '_blank' : undefined}
           rel={it.external ? 'noopener noreferrer' : undefined}
@@ -61,7 +67,14 @@ const items = [
   const rows = () => Array.from(list?.querySelectorAll<HTMLElement>('li') ?? []);
   const visible = () => rows().filter((li) => !li.hidden);
   const mark = () => {
-    visible().forEach((li, i) => li.querySelector('a')?.setAttribute('aria-selected', String(i === index)));
+    visible().forEach((li, i) => {
+      const a = li.querySelector('a')!;
+      a.setAttribute('aria-selected', String(i === index));
+      if (i === index) {
+        input?.setAttribute('aria-activedescendant', a.id);
+        a.scrollIntoView({ block: 'nearest' });
+      }
+    });
   };
   const filter = () => {
     const q = (input?.value ?? '').trim().toLowerCase();

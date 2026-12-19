@@ -22,7 +22,7 @@ const linkBase =
 
 <aside
   id="sidebar"
-  aria-label="Navegación principal"
+  aria-label="Barra lateral"
   class="fixed inset-y-0 left-0 z-40 w-64 -translate-x-full data-[open]:translate-x-0 transition-transform duration-200 lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:shrink-0 bg-side border-r border-rule-faint flex flex-col gap-5 px-3.5 py-5 overflow-y-auto"
 >
   <a href="/" class="flex items-center gap-2.5 px-2.5 font-bold tracking-tight">
@@ -75,7 +75,7 @@ const linkBase =
       <ul class="list-none m-0 p-0">
         {watch.map((t, i) => (
           <li>
-            <a href={t.href} class={`${linkBase} text-ink-soft hover:text-ink`}>
+            <a href={t.href} class={`${linkBase} text-ink-soft hover:text-ink`} aria-current={isActive(t.href) ? 'page' : undefined}>
               <span class="font-mono text-[11px] text-muted w-5">{String(main.length + i + 1).padStart(2, '0')}</span>
               {t.title}
             </a>
@@ -90,7 +90,7 @@ const linkBase =
       type="button"
       id="themeToggle"
       class="flex items-center justify-between w-full border border-rule-faint rounded-[var(--radius)] bg-paper px-3 py-2 text-sm text-ink-soft hover:border-accent transition-colors duration-150 cursor-pointer"
-      aria-label="Cambiar entre tema claro y oscuro"
+      aria-pressed="false"
     >
       <span>Tema</span>
       <span class="font-mono text-xs text-muted" id="themeLabel">claro</span>
@@ -111,8 +111,20 @@ const linkBase =
   const sidebar = document.getElementById('sidebar');
   const backdrop = document.getElementById('sideBackdrop');
 
+  const desktop = window.matchMedia('(min-width: 1024px)');
+  // Cerrado en móvil: fuera del orden de tabulación y de los lectores de pantalla.
+  const sync = () => {
+    const closed = !desktop.matches && !sidebar?.hasAttribute('data-open');
+    if (sidebar) (sidebar as HTMLElement).inert = closed;
+  };
+  desktop.addEventListener('change', sync);
   const setOpen = (open: boolean) => {
     sidebar?.toggleAttribute('data-open', open);
+    sync();
+    const main = document.getElementById('contenido');
+    if (main) (main as HTMLElement).inert = open && !desktop.matches;
+    if (open) sidebar?.querySelector<HTMLElement>('a, button')?.focus();
+    else if (!desktop.matches) document.getElementById('menuBtn')?.focus();
     backdrop?.toggleAttribute('data-open', open);
     document.getElementById('menuBtn')?.setAttribute('aria-expanded', String(open));
   };
@@ -131,8 +143,10 @@ const linkBase =
   const paint = () => {
     const dark = document.documentElement.dataset.theme === 'dark';
     if (label) label.textContent = dark ? 'oscuro' : 'claro';
+    document.getElementById('themeToggle')?.setAttribute('aria-pressed', String(dark));
   };
   paint();
+  sync();
   document.getElementById('themeToggle')?.addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;

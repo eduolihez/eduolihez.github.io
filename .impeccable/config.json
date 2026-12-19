@@ -8,6 +8,12 @@
         "value": "geist",
         "createdAt": "2026-09-03T18:47:57.036Z",
         "reason": "user confirmed: approved this exact Geist+Geist Mono single-family system in the design-consultation artifact preview (\"Esta me gusta, hazlo asi\"); using one family everywhere with zero font-pairing is the documented minimalist thesis in DESIGN.md, not a lazy default"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-19T15:41:03.922Z",
+        "reason": "Edu eligió la maqueta B"
       }
     ]
   }

@@ -27,7 +27,7 @@ const flow = ['Extraer IOCs', 'Defang', 'OSINT Hub', 'Informe'];
 <Layout title="Blue Team Hub | Eduardo Olivares" description="Banco de trabajo de ciberseguridad para analistas SOC: pega un IOC, unas cabeceras o un payload y se abre la herramienta adecuada. Todo en tu navegador.">
   <Header activeTab="inicio" />
 
-  <main class="w-full flex-grow">
+  <main id="main" tabindex="-1" class="w-full flex-grow">
     <!-- Banco: caja de pegado -->
     <section class="max-w-[1040px] mx-auto px-6 sm:px-7 pt-12 lg:pt-16 pb-10">
       <p class="font-mono text-xs text-muted mb-4">
@@ -40,18 +40,19 @@ const flow = ['Extraer IOCs', 'Defang', 'OSINT Hub', 'Informe'];
         IPs, URLs, hashes, cabeceras de correo, Base64, un CVE o una regla YARA. Lo reconozco y abro la herramienta con el texto ya cargado.
       </p>
 
-      <div class="border border-rule bg-paper p-4 sm:p-5">
+      <div class="border border-field bg-paper p-4 sm:p-5">
         <label for="pasteBox" class="sr-only">Pega aquí el texto a analizar</label>
         <textarea
           id="pasteBox"
           rows="6"
           spellcheck="false"
           placeholder="Pega aquí: 185.220.101.4, hxxps://evil[.]com/a, cabeceras de un .eml, powershell -enc …, CVE-2024-3400…"
-          class="w-full bg-canvas border border-rule-faint focus:border-accent rounded-[var(--radius)] px-4 py-3 text-sm font-mono text-ink placeholder-muted-dim focus:outline-none transition-colors duration-150 resize-y"
+          class="w-full bg-canvas border border-field focus:border-accent rounded-[var(--radius)] px-4 py-3 text-sm font-mono text-ink placeholder-muted-dim transition-colors duration-150 resize-y"
         ></textarea>
 
         <div class="flex flex-wrap items-center gap-3 mt-3 min-h-10">
-          <ul id="chips" class="flex flex-wrap gap-2 list-none m-0 p-0" aria-live="polite"></ul>
+          <ul id="chips" class="flex flex-wrap gap-2 list-none m-0 p-0"></ul>
+          <p id="status" role="status" class="sr-only"></p>
           <span id="hint" class="font-mono text-xs text-muted">Esperando texto…</span>
           <a
             id="openBtn"
@@ -136,7 +137,7 @@ const flow = ['Extraer IOCs', 'Defang', 'OSINT Hub', 'Informe'];
         id="kevFilter"
         type="text"
         placeholder="Filtrar por CVE, fabricante o producto…"
-        class="w-full border border-rule-faint focus:border-accent rounded-[var(--radius)] bg-paper px-4 py-2.5 text-sm text-ink placeholder-muted-dim focus:outline-none transition-colors duration-150 mb-5 font-mono"
+        class="w-full border border-field focus:border-accent rounded-[var(--radius)] bg-paper px-4 py-2.5 text-sm text-ink placeholder-muted-dim transition-colors duration-150 mb-5 font-mono"
       />
 
       <div id="kevList">
@@ -145,14 +146,15 @@ const flow = ['Extraer IOCs', 'Defang', 'OSINT Hub', 'Informe'];
             Sin novedades en los últimos 45 días.
           </div>
         )}
-        <div class="table-scroll overflow-x-auto">
+        <div class="table-scroll overflow-x-auto" tabindex="0" role="region" aria-label="Novedades del catálogo KEV">
           <table class="w-full border-collapse font-mono text-sm min-w-[640px]">
+            <caption class="sr-only">Vulnerabilidades añadidas recientemente al catálogo KEV</caption>
             <thead>
               <tr class="border-b border-rule">
-                <th class="text-left font-semibold text-[11px] uppercase tracking-wide text-muted py-3 pr-4">CVE</th>
-                <th class="text-left font-semibold text-[11px] uppercase tracking-wide text-muted py-3 pr-4">Producto</th>
-                <th class="text-left font-semibold text-[11px] uppercase tracking-wide text-muted py-3 pr-4">Vulnerabilidad</th>
-                <th class="text-left font-semibold text-[11px] uppercase tracking-wide text-muted py-3">Plazo</th>
+                <th class="text-left font-semibold text-[11px] uppercase tracking-wide text-muted py-3 pr-4" scope="col">CVE</th>
+                <th class="text-left font-semibold text-[11px] uppercase tracking-wide text-muted py-3 pr-4" scope="col">Producto</th>
+                <th class="text-left font-semibold text-[11px] uppercase tracking-wide text-muted py-3 pr-4" scope="col">Vulnerabilidad</th>
+                <th class="text-left font-semibold text-[11px] uppercase tracking-wide text-muted py-3" scope="col">Plazo</th>
               </tr>
             </thead>
             <tbody>
@@ -209,6 +211,9 @@ const flow = ['Extraer IOCs', 'Defang', 'OSINT Hub', 'Informe'];
   const hint = document.getElementById('hint')!;
   const openBtn = document.getElementById('openBtn') as HTMLAnchorElement;
 
+  const status = document.getElementById('status')!;
+  let t: number;
+  const say = (m: string) => { clearTimeout(t); t = window.setTimeout(() => (status.textContent = m), 500); };
   const refresh = () => {
     const found = detect(box.value);
     chips.replaceChildren();
@@ -216,6 +221,7 @@ const flow = ['Extraer IOCs', 'Defang', 'OSINT Hub', 'Informe'];
       hint.hidden = false;
       hint.textContent = box.value.trim() ? 'No reconozco el formato. Elige una herramienta abajo.' : 'Esperando texto…';
       openBtn.hidden = true;
+      say(box.value.trim() ? 'Formato no reconocido.' : '');
       return;
     }
     hint.hidden = true;
@@ -233,13 +239,15 @@ const flow = ['Extraer IOCs', 'Defang', 'OSINT Hub', 'Informe'];
     };
     openBtn.textContent = `Abrir en ${names[first.toolId] ?? first.label} →`;
     openBtn.hidden = false;
+    say(`Detectado: ${found.map((d) => d.label).join(', ')}. ${openBtn.textContent}`);
   };
 
   box.addEventListener('input', refresh);
   openBtn.addEventListener('click', () => {
     const first = detect(box.value)[0];
     // Los CVE van a KEV Watch (misma página): no hay campo al que traspasar texto.
-    if (first && first.kind !== 'cve') sendHandoff(box.value, 'portada');
+    // La regla YARA tampoco tiene campo de entrada: solo se traspasa si hay destino.
+    if (first && first.kind !== 'cve' && first.kind !== 'yara') sendHandoff(box.value, 'portada');
     else if (first?.kind === 'cve') {
       const m = box.value.match(/CVE-\d{4}-\d{4,7}/i);
       const f = document.getElementById('kevFilter') as HTMLInputElement;
